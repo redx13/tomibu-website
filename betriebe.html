@@ -95,6 +95,25 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;font:600 16px var(--sans);text-decoration:none;border-radius:999px;
     padding:14px 26px;border:0;cursor:pointer;background:var(--brass);color:#1d160a;transition:background-color .15s ease}
   .btn:hover{background:#d8b97c}
+  .sep{border:0;border-top:1px solid rgba(201,168,106,.3);margin:30px 0 26px}
+  .join h3{font:400 24px/1.2 var(--serif);color:var(--cream);margin:0 0 6px}
+  .join .hint{margin:0 0 20px;color:var(--sand);font-size:15.5px;max-width:52ch}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.wide{grid-column:1/-1}
+  .field label{margin:0}
+  .field .opt{color:var(--sand);font-size:13.5px}
+  .field input,.field textarea{width:100%;font:16px var(--sans);color:#f4ecdb;background:rgba(255,255,255,.04);
+    border:1px solid rgba(201,168,106,.45);border-radius:14px;padding:12px 14px}
+  .field textarea{min-height:96px;resize:vertical}
+  .field [aria-invalid="true"]{border-color:#e8a99a}
+  .actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(201,168,106,.6)}
+  .btn-ghost:hover{background:rgba(201,168,106,.12)}
+  .done{display:none;margin-top:22px;border:1px solid rgba(63,191,127,.45);border-radius:16px;padding:18px 18px 16px}
+  .done.on{display:block}
+  .done p{margin:0;color:var(--silver);font-size:15.5px}
+  .done pre{white-space:pre-wrap;word-break:break-word;font:15px/1.5 var(--sans);color:var(--sand);margin:12px 0 4px}
   .msg{min-height:22px;margin:10px 0 0;font-size:14px;color:#e8a99a}
   .links{margin:14px 0 0;font-size:15.5px;color:var(--sand);display:grid;gap:6px}
 
@@ -109,6 +128,7 @@
     section{padding:42px 0}
     .compare,.way.us ul{grid-template-columns:1fr}
     .join{padding:30px 22px 28px;border-radius:24px}
+    .fields{grid-template-columns:1fr}
     .jump a{padding:8px 8px}
     .way.us li.con{order:1}
   }
@@ -216,8 +236,54 @@
         </div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
-      <div class="links">
-        <span>Noch keine Einladung? <a href="mailto:info@tomibu.at?subject=Tomibu%20f%C3%BCr%20unseren%20Betrieb&amp;body=Name%20des%20Betriebs%3A%0AAdresse%3A%0AAnsprechperson%3A%0ATelefon%20(freiwillig)%3A%0A">Einladung anfragen</a></span>
+
+      <hr class="sep">
+
+      <h3 id="anfrage">Noch keine Einladung? Hier anfragen</h3>
+      <p class="hint">Kurz ausfüllen und absenden. Tomibu meldet sich per Mail mit Ihrer Einladung und einer kurzen Anleitung zum Firmenportal.</p>
+      <form id="request" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="r-name">Name des Betriebs</label>
+            <input id="r-name" name="betrieb" autocomplete="organization" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="r-branche">Branche</label>
+            <input id="r-branche" name="branche" maxlength="80" placeholder="z. B. Friseur, Lokal, Handwerk">
+          </div>
+          <div class="field">
+            <label for="r-ort">Adresse oder Bezirk</label>
+            <input id="r-ort" name="ort" autocomplete="street-address" maxlength="160">
+          </div>
+          <div class="field">
+            <label for="r-person">Ansprechperson</label>
+            <input id="r-person" name="person" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="r-tel">Telefon <span class="opt">(freiwillig)</span></label>
+            <input id="r-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="field wide">
+            <label for="r-text">Nachricht <span class="opt">(freiwillig)</span></label>
+            <textarea id="r-text" name="nachricht" maxlength="1000"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Anfrage per Mail senden</button>
+        </div>
+        <p class="msg" id="r-msg" role="status" aria-live="polite"></p>
+        <p class="hint" style="margin:6px 0 0">Beim Absenden öffnet sich Ihr Mail-Programm mit der fertigen Nachricht. Diese Seite speichert nichts. Ihre Angaben gehen erst mit Ihrer Mail an Tomibu.</p>
+      </form>
+      <div class="done" id="r-done" aria-live="polite">
+        <p><strong>Fast fertig.</strong> Bitte in Ihrem Mail-Programm noch auf „Senden“ tippen. Hat sich nichts geöffnet? Dann den Text kopieren und an info@tomibu.at schicken.</p>
+        <pre id="r-out"></pre>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" id="r-copy">Text kopieren</button>
+          <a class="btn btn-ghost" id="r-mail" href="mailto:info@tomibu.at">Mail noch einmal öffnen</a>
+        </div>
+      </div>
+
+      <div class="links" style="margin-top:22px">
         <span>Schon registriert? <a href="https://company.tomibu.at">Zum Firmenportal</a></span>
       </div>
     </div>
@@ -253,6 +319,56 @@
     msg.textContent = '';
     window.location.href = 'https://company.tomibu.at/#/register?code=' + encodeURIComponent(code);
   });
+  // Anfrage: aus den Feldern eine fertige Mail bauen. Es wird nichts gespeichert und nichts an einen Server geschickt.
+  (function () {
+    var form = document.getElementById('request');
+    var msg = document.getElementById('r-msg');
+    var done = document.getElementById('r-done');
+    var out = document.getElementById('r-out');
+    var mail = document.getElementById('r-mail');
+    function val(id) { return document.getElementById(id).value.trim(); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var need = ['r-name', 'r-person'], first = null;
+      need.forEach(function (id) {
+        var el = document.getElementById(id), bad = !el.value.trim();
+        el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad && !first) first = el;
+      });
+      if (first) {
+        msg.textContent = 'Bitte Name des Betriebs und Ansprechperson ausfüllen.';
+        first.focus();
+        return;
+      }
+      msg.textContent = '';
+      var lines = [
+        'Guten Tag,',
+        '',
+        'unser Betrieb möchte am Tomibu-Test teilnehmen und bittet um eine Einladung.',
+        '',
+        'Name des Betriebs: ' + val('r-name'),
+        'Branche: ' + (val('r-branche') || '-'),
+        'Adresse oder Bezirk: ' + (val('r-ort') || '-'),
+        'Ansprechperson: ' + val('r-person'),
+        'Telefon: ' + (val('r-tel') || '-')
+      ];
+      if (val('r-text')) { lines.push('', 'Nachricht:', val('r-text')); }
+      var body = lines.join('\r\n');
+      var url = 'mailto:info@tomibu.at?subject=' + encodeURIComponent('Einladung anfragen: ' + val('r-name')) +
+        '&body=' + encodeURIComponent(body);
+      out.textContent = lines.join('\n');
+      mail.href = url;
+      done.classList.add('on');
+      window.location.href = url;
+    });
+    document.getElementById('r-copy').addEventListener('click', function () {
+      var btn = this, text = out.textContent;
+      function ok() { btn.textContent = 'Kopiert'; setTimeout(function () { btn.textContent = 'Text kopieren'; }, 2000); }
+      try {
+        navigator.clipboard.writeText(text).then(ok, function () { btn.textContent = 'Bitte von Hand markieren'; });
+      } catch (err) { btn.textContent = 'Bitte von Hand markieren'; }
+    });
+  })();
 </script>
 </body>
 </html>
