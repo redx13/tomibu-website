@@ -122,6 +122,7 @@
   footer p{margin:0;max-width:56ch}
   footer nav{display:flex;gap:22px;flex-wrap:wrap}
   footer a{color:var(--silver)}
+  footer .privacy{flex-basis:100%;max-width:none;font-size:13.5px;opacity:.85}
 
   @media (max-width:760px){
     .top{padding:40px 0 34px}
@@ -228,18 +229,7 @@
     <div class="join">
       <h2 id="h-join">Dabei sein</h2>
       <p>Im Test nimmt Tomibu vorerst wenige ausgewählte Betriebe auf.</p>
-      <form id="invite" novalidate>
-        <label for="code">Sie haben eine Einladung? Code oder Link hier einfügen:</label>
-        <div class="row">
-          <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. AB3K7MPQ2XYZ">
-          <button class="btn" type="submit">Einladung öffnen</button>
-        </div>
-        <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      </form>
-
-      <hr class="sep">
-
-      <h3 id="anfrage">Noch keine Einladung? Hier anfragen</h3>
+      <h3 id="anfrage">Einladung anfragen</h3>
       <p class="hint">Kurz ausfüllen und absenden. Tomibu meldet sich per Mail mit Ihrer Einladung und einer kurzen Anleitung zum Firmenportal.</p>
       <form id="request" novalidate>
         <div class="fields">
@@ -283,9 +273,6 @@
         </div>
       </div>
 
-      <div class="links" style="margin-top:22px">
-        <span>Schon registriert? <a href="https://company.tomibu.at">Zum Firmenportal</a></span>
-      </div>
     </div>
   </div>
 </section>
@@ -299,26 +286,12 @@
       <a href="./">Startseite</a>
       <a href="https://instagram.com/tomibu.at" rel="noopener">Instagram</a>
       <a href="mailto:info@tomibu.at">info@tomibu.at</a>
-      <a href="https://company.tomibu.at/#/datenschutz">Datenschutz</a>
     </nav>
+    <p class="privacy">Diese Seite setzt keine Cookies und misst keine Besuche. Beim Aufruf verarbeitet der Anbieter des Webspeichers technisch nötige Daten wie die IP-Adresse. Fragen dazu an info@tomibu.at.</p>
   </div>
 </footer>
 
 <script>
-  // Einladung: Code oder ganzen Link annehmen und ins Firmenportal weiterleiten (gleich wie auf der Startseite).
-  document.getElementById('invite').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var raw = document.getElementById('code').value.trim();
-    var msg = document.getElementById('msg');
-    var m = raw.match(/[?&]code=([A-Za-z0-9]+)/);
-    var code = (m ? m[1] : raw).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-    if (code.length < 6 || code.length > 64) {
-      msg.textContent = 'Bitte den Code aus Ihrer Einladung eingeben (mindestens 6 Zeichen).';
-      return;
-    }
-    msg.textContent = '';
-    window.location.href = 'https://company.tomibu.at/#/register?code=' + encodeURIComponent(code);
-  });
   // Anfrage: aus den Feldern eine fertige Mail bauen. Es wird nichts gespeichert und nichts an einen Server geschickt.
   (function () {
     var form = document.getElementById('request');
